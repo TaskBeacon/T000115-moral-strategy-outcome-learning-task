@@ -1,0 +1,24 @@
+id: T000115
+slug: moral-strategy-outcome-learning-task
+title: Moral Strategy Outcome-Learning Task
+acquisition: behavior
+variant: baseline
+license: MIT
+language: Chinese
+canonical: true
+cognitive_domain: [moral-decision-making, reinforcement-learning, metacognition]
+maturity: smoke_tested
+version:
+  release_tag: v0.1.0
+contracts:
+  taps: v0.2.0
+runtime:
+  profile: psyflow
+  entrypoint: main.py
+evidence:
+  - https://doi.org/10.1038/s41562-025-02271-w
+  - https://osf.io/4up5z/
+  - https://doi.org/10.1177/01461672221103058
+  - https://doi.org/10.1111/spc3.12131
+  - https://doi.org/10.1177/1745691610362354
+maintainer: [TaskBeacon]

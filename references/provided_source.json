@@ -1,0 +1,29 @@
+{
+  "id": "MAIER2025",
+  "title": "Learning from outcomes shapes reliance on moral rules versus cost-benefit reasoning",
+  "authors": [
+    "Maximilian Maier",
+    "Vanessa Cheung",
+    "Falk Lieder"
+  ],
+  "year": 2025,
+  "journal": "Nature Human Behaviour",
+  "doi_or_url": "https://www.nature.com/articles/s41562-025-02271-w",
+  "citation_count": 3,
+  "is_high_impact": true,
+  "open_access": true,
+  "used_for": [
+    "primary_protocol_source",
+    "task_workflow",
+    "stimulus_specification",
+    "outcome_schedule"
+  ],
+  "parameter_bindings": {},
+  "notes": "User-provided primary protocol; CC BY article with exact materials and code at OSF 4up5z. Citation count checked via OpenAlex on 2026-08-29; threshold exception applies to the provided source.",
+  "source_kind": "url",
+  "source_locator": "https://www.nature.com/articles/s41562-025-02271-w",
+  "attachments": {
+    "paper_pdf": null,
+    "methods_path": null
+  }
+}

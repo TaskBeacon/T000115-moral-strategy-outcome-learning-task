@@ -1,0 +1,83 @@
+task_id: T000115
+generated_at: '2026-08-29T09:10:18Z'
+selection_policy: provided_source_plus_supporting_open_access_literature
+citation_threshold: 100
+papers:
+- id: MAIER2025
+  title: Learning from outcomes shapes reliance on moral rules versus cost-benefit
+    reasoning
+  authors:
+  - Maximilian Maier
+  - Vanessa Cheung
+  - Falk Lieder
+  year: 2025
+  journal: Nature Human Behaviour
+  doi_or_url: https://www.nature.com/articles/s41562-025-02271-w
+  citation_count: 3
+  is_high_impact: true
+  open_access: true
+  used_for:
+  - primary_protocol_source
+  - task_workflow
+  - stimulus_specification
+  - outcome_schedule
+  parameter_bindings: {}
+  notes: User-provided primary protocol; CC BY article with exact materials and code
+    at OSF 4up5z. Citation count checked via OpenAlex on 2026-08-29; threshold exception
+    applies to the provided source.
+- id: BAUMAN2014
+  title: 'Revisiting External Validity: Concerns about Trolley Problems and Other
+    Sacrificial Dilemmas in Moral Psychology'
+  authors:
+  - Christopher W. Bauman
+  - A. Peter McGraw
+  - Daniel M. Bartels
+  - Caleb Warren
+  year: 2014
+  journal: Social and Personality Psychology Compass
+  doi_or_url: https://doi.org/10.1111/spc3.12131
+  citation_count: 54
+  is_high_impact: false
+  open_access: true
+  used_for:
+  - realism_rationale
+  - external_validity
+  parameter_bindings: {}
+  notes: Open-access author manuscript; citation count checked via OpenAlex on 2026-08-29.
+- id: KORNER2022
+  title: 'Deontology and Utilitarianism in Real Life: A Set of Moral Dilemmas Based
+    on Historic Events'
+  authors:
+  - Anita Körner
+  - Roland Deutsch
+  year: 2022
+  journal: Personality and Social Psychology Bulletin
+  doi_or_url: https://doi.org/10.1177/01461672221103058
+  citation_count: 39
+  is_high_impact: false
+  open_access: true
+  used_for:
+  - realistic_dilemma_provenance
+  - action_omission_deconfounding
+  - item_contexts
+  parameter_bindings: {}
+  notes: Source set adapted by Maier et al.; citation count checked via OpenAlex on
+    2026-08-29.
+- id: BENNIS2010
+  title: The Costs and Benefits of Calculation and Moral Rules
+  authors:
+  - Will M. Bennis
+  - Douglas L. Medin
+  - Daniel M. Bartels
+  year: 2010
+  journal: Perspectives on Psychological Science
+  doi_or_url: https://doi.org/10.1177/1745691610362354
+  citation_count: 11
+  is_high_impact: true
+  open_access: true
+  used_for:
+  - strategy_construct
+  - ecological_rationale
+  parameter_bindings: {}
+  notes: Conceptual basis cited by the primary protocol; citation count checked via
+    OpenAlex on 2026-08-29.
