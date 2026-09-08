@@ -42,7 +42,7 @@ stimuli:
   good_bye_text: {type: text, font: SimHei, text: "脚本模拟完成。\nCBR {cbr_choices}；规则 {rule_choices}；环境一致 {aligned_choices}/{choice_count}；结果评价 {outcome_rating_count}/{choice_count}\n\n按空格键退出。", color: black, height: 28, wrapWidth: 1000, pos: [0, 0]}
 triggers:
   map: {exp_onset: 1, exp_end: 2, block_onset: 3, block_end: 4, moral_judgment_onset: 10, moral_decrement: 11, moral_increment: 12, moral_coarse_decrement: 13, moral_coarse_increment: 14, moral_confirm: 15, moral_timeout: 16, choice_onset: 20, choice_yes: 21, choice_no: 22, choice_timeout: 23, positive_outcome_onset: 30, negative_outcome_onset: 31, outcome_decrement: 32, outcome_increment: 33, outcome_coarse_decrement: 34, outcome_coarse_increment: 35, outcome_confirm: 36, outcome_timeout: 37, good_bye_onset: 60}
-  driver: {type: serial_url, url: "loop://", baudrate: 115200, timeout: 1, prefix: [1, 225, 1, 0]}
+  driver: {type: mock, print_codes: true}
   policy: {strict: false}
   timing: {post_delay_s: 0.001}
 sim:
