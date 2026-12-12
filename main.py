@@ -23,6 +23,7 @@ from psyflow import (
 )
 
 from src import assign_environment, build_condition_schedule, run_trial, summarize_trials
+from src.utils import validate_protocol
 
 
 MODES = ("human", "qa", "sim")
@@ -42,6 +43,7 @@ def run(options: TaskRunOptions) -> None:
     materials = load_config(str(materials_path))
     task_payload = {**cfg["task_config"], **materials["task_config"]}
     stim_payload = {**cfg["stim_config"], **materials["stim_config"]}
+    validate_protocol(task_payload, stim_payload, options.mode)
 
     output_dir: Path | None = None
     runtime_scope = nullcontext()
@@ -52,10 +54,8 @@ def run(options: TaskRunOptions) -> None:
         runtime_scope = runtime_context(runtime_ctx)
 
     with runtime_scope:
-        if options.mode == "qa":
-            subject_data = {"subject_id": "qa115"}
-        elif options.mode == "sim":
-            participant_id = "sim115"
+        if options.mode in ("qa", "sim"):
+            participant_id = f"{options.mode}115"
             if runtime_ctx is not None and runtime_ctx.session is not None:
                 participant_id = str(runtime_ctx.session.participant_id or participant_id)
             subject_data = {"subject_id": participant_id}
@@ -73,6 +73,12 @@ def run(options: TaskRunOptions) -> None:
             settings.json_file = str(output_dir / f"{prefix}_settings.json")
 
         settings.triggers = cfg["trigger_config"]
+        provenance = {
+            "subject_id": str(subject_data["subject_id"]),
+            "run_mode": options.mode,
+            "schedule_seed": int(settings.overall_seed),
+            "synthetic_fixture": options.mode != "human",
+        }
         environment = assign_environment(
             subject_data["subject_id"], int(settings.overall_seed), settings.environments
         )
@@ -121,12 +127,14 @@ def run(options: TaskRunOptions) -> None:
             )
         )
         block.to_dict(all_rows)
+        for row in all_rows:
+            row.update(provenance)
 
         result_path = Path(settings.res_file)
         result_path.parent.mkdir(parents=True, exist_ok=True)
         pd.DataFrame(all_rows).to_csv(result_path, index=False)
         summary = summarize_trials(all_rows)
-        summary.update(environment=environment)
+        summary.update(environment=environment, **provenance)
         result_path.with_name(f"{result_path.stem}_moral_learning_summary.json").write_text(
             json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
         )

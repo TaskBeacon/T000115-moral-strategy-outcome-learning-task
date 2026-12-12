@@ -19,7 +19,7 @@ This audit was extracted before implementation from Maier, Cheung, and Lieder (2
 - Randomization/counterbalancing: each participant is assigned once to `cbr_success` or `rule_success`; the assignment is stable within the participant. Action/omission is deconfounded by item construction: 8 questions frame the CBR option as action, while 5 frame the rule option as action.
 - Condition weight policy: not applicable to dilemma order; the 13 distinct item IDs appear once each. Between-participant environment assignment is deterministic from participant ID plus the task seed so reruns are reproducible while preserving approximately equal allocation across participants.
 - Condition generation method: custom item-level schedule passed to `BlockUnit.add_condition(...)` because each item must carry a fixed scenario, action framing, four item-specific outcomes, and one session-level environment. A label-only random generator cannot represent the fixed 13-item protocol without hiding core factors inside `run_trial.py`.
-- Generated condition shape: mapping containing `item_id`, `item_index`, `action_strategy`, `environment`, and config stimulus IDs for the scenario, question, and all four choice-by-valence outcome texts.
+- Generated condition shape: each condition is the immutable item ID. Before the block, the task builds a lookup containing `item_id`, `item_index`, `action_strategy`, `environment`, and config stimulus IDs for the scenario, question and all four choice-by-valence outcome texts.
 - Runtime-generated trial values: none. `run_trial.py` only resolves which pre-scheduled outcome stimulus applies to the recorded yes/no choice and assigned environment.
 
 ### Trial State Machine
@@ -76,15 +76,15 @@ Outcome rule: in `cbr_success`, the CBR option always selects that item's positi
 - Missing-response policy: retain the trial with null response/rating fields; do not infer a strategy or outcome evaluation.
 - Correctness logic: there is no morally “correct” answer. `environment_aligned` indicates whether the chosen strategy is the strategy reinforced by the assigned environment.
 - Reward/penalty updates: no points or money. The outcome narrative itself is the learning signal.
-- Running metrics: counts and proportions of CBR choices, rule choices, environment-aligned choices, completed moral ratings, and completed outcome evaluations.
+- Summary metrics include counts of valid choices, CBR choices, rule choices, environment-aligned choices, completed moral ratings and completed outcome evaluations.
 
 ## 5. Stimulus Layout Plan
 
-- Moral judgment screen: scenario textbox at `[0, 170]` with constrained width/height; rating prompt at `[0, -130]`; scale endpoints and tick labels centered below; current value and control hint at the bottom. Text wraps within the upper panel and never shares the same vertical anchor as the scale.
+- Moral judgment screen uses wrapped scenario text at `[0, 90]` and a rating prompt at `[0, -145]`. The scale labels, current value and control hint are centered on separate lines below.
 - Decision screen: question centered above; `F  是` card at `[-280, -90]`; `J  否` card at `[280, -90]`; no raw strategy label or predicted outcome is shown.
-- Outcome evaluation screen: outcome textbox at `[0, 160]` in green/red according to success/failure; evaluation prompt and scale occupy the lower half; color is the only success/failure styling copied from the source.
+- Outcome evaluation uses wrapped text at `[0, 95]` in green or red according to success or failure. The evaluation prompt and scale occupy the lower half.
 - Rating scale: endpoint/anchor labels and dynamic numeric value are separated vertically; the adjustable value is never drawn on top of the narrative.
-- Readability checks: Chinese uses SimHei; window is 1280x800 pixels; long materials use fixed textbox sizes, explicit wrapping, and smaller text than prompts.
+- Chinese uses SimHei in a 1280x800 pixel window with explicit wrapping and smaller narrative text than prompts.
 
 ## 6. Trigger Plan
 

@@ -8,10 +8,34 @@ def assign_environment(subject_id: Any, seed: int, environments: Sequence[str]) 
     """Assign a stable between-participant environment from subject ID and task seed."""
 
     labels = [str(value) for value in environments]
-    if not labels:
-        raise ValueError("At least one learning environment is required")
+    if labels != ["cbr_success", "rule_success"]:
+        raise ValueError("Expected the canonical CBR and rule environments in assignment order")
     digest = hashlib.sha256(f"{int(seed)}:{subject_id}".encode("utf-8")).digest()
     return labels[int.from_bytes(digest[:8], "big") % len(labels)]
+
+
+def validate_protocol(task: Mapping[str, Any], stimuli: Mapping[str, Any], mode: str) -> None:
+    """Fail before opening a window if the planned trials cannot be reproduced."""
+    order = list(task["dilemma_order"])
+    items = list(task["conditions"])
+    bank = task["dilemma_bank"]
+    if len(order) != 13 or len(set(order)) != 13 or set(order) != set(bank):
+        raise ValueError("Expected 13 distinct dilemmas with matching materials")
+    if mode == "human" and items != order:
+        raise ValueError("Human sessions require all 13 dilemmas in the original order")
+    if not items or len(set(items)) != len(items) or not set(items).issubset(bank):
+        raise ValueError("Invalid session item list")
+    if task["total_blocks"] != 1 or task["total_trials"] != len(items):
+        raise ValueError("Expected one block matching the configured trial count")
+    if task["seed_mode"] != "same_across_sub":
+        raise ValueError("Use a fixed seed before hashing the subject ID")
+    plans = build_condition_schedule(order, bank, "cbr_success")
+    if sum(plan["action_strategy"] == "cbr" for plan in plans) != 8:
+        raise ValueError("Expected eight CBR and five rule actions")
+    for plan in plans:
+        for stim_id in [plan["scenario_stim"], plan["question_stim"], *plan["outcome_stims"].values()]:
+            if not str(stimuli.get(stim_id, {}).get("text") or "").strip():
+                raise ValueError(f"Missing dilemma text for {stim_id}")
 
 
 def build_condition_schedule(

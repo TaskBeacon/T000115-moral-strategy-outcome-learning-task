@@ -87,7 +87,7 @@ def run_integer_rating(
         rt = unit.get_state("rt", None)
         if isinstance(rt, (int, float)):
             total_rt += float(rt)
-            remaining = max(0.001, remaining - float(rt))
+            remaining -= float(rt)
         else:
             break
         if response == str(rating_keys["confirm"]):
@@ -96,14 +96,18 @@ def run_integer_rating(
         if response in valid_keys[:-1]:
             current_value = update_rating(current_value, response, scale, rating_keys)
             adjustment_count += 1
+            if remaining <= 0:
+                break
             continue
         break
 
+    step_limit = adjustment_count == int(settings.max_adjustment_steps) and remaining > 0
     return {
         "rating": current_value if confirmed else None,
         "rating_rt": total_rt if confirmed else None,
         "rating_adjustment_count": adjustment_count,
         "rating_confirmed": confirmed,
-        "rating_timed_out": not confirmed,
+        "rating_timed_out": not confirmed and not step_limit,
+        "rating_step_limit": step_limit,
     }
 

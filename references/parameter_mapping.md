@@ -8,7 +8,8 @@
 | total_blocks | `task.total_blocks` | `1` | MAIER2025 | Experiment 1 completed one moral-learning paradigm after instructions. | direct | One fixed learning sequence. |
 | total_trials | `task.total_trials` | `13` | MAIER2025 | Methods: “a series of 13 moral dilemmas”; Experiment 1: 13 trials. | direct | Platform-specific checks and transfer scales excluded. |
 | dilemma_order | `task.conditions` | 13 fixed item IDs | MAIER2025 | OSF Qualtrics Experiment 1 pages 5-79. | direct | Preserves source survey order. |
-| action_framing | `task.dilemma_plan[*].action_strategy` | 8 CBR-action, 5 rule-action | MAIER2025 | Methods: eight vignettes ask about CBR action and five about rule action. | direct | Deconfounds strategy from action/omission. |
+| action_framing | `config/materials.yaml` → `task.dilemma_bank[*].action_strategy` | 8 CBR-action, 5 rule-action | MAIER2025 | Methods report eight CBR-action and five rule-action vignettes. | direct | Deconfounds strategy from action/omission. |
+| assignment | `task.seed_mode`, `task.overall_seed` | same_across_sub, 115115 | MAIER2025 | Two environments, one per participant | adapted | Hash the fixed seed and subject ID once. The two labels occupy fixed positions. |
 | outcome_schedule | `src.utils.resolve_outcome` | reinforced strategy always positive; other strategy always negative | MAIER2025 | Methods and Discussion: the reinforced option always/never led to success. | direct | Deterministic 100/0 schedule. |
 | moral_scale | `task.moral_rating` | `0..100`, initial `50`, step `1`, coarse `10` | MAIER2025 | OSF Qualtrics pages 5 and 43: endpoints 0/100 and initial handle 50. | adapted | Keyboard adjustment retains every integer; coarse keys speed navigation. |
 | outcome_scale | `task.outcome_rating` | `-100..100`, initial `0`, step `1`, coarse `10` | MAIER2025 | Methods and OSF Qualtrics pages 7 and 44: -100/0/+100 and initial handle 0. | adapted | Keyboard adjustment retains every integer. |

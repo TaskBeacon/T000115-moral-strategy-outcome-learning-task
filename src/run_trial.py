@@ -54,6 +54,11 @@ def run_trial(
         "outcome_valence": None,
         "environment_aligned": None,
         "outcome_rating": None,
+        "outcome_stim_id": None,
+        "outcome_rating_rt": None,
+        "outcome_rating_adjustments": 0,
+        "outcome_rating_timed_out": False,
+        "outcome_rating_step_limit": False,
     }
 
     moral_keys = dict(settings.rating_keys)
@@ -89,6 +94,7 @@ def run_trial(
         moral_rating_rt=moral_result["rating_rt"],
         moral_rating_adjustments=moral_result["rating_adjustment_count"],
         moral_rating_timed_out=moral_result["rating_timed_out"],
+        moral_rating_step_limit=moral_result["rating_step_limit"],
     )
 
     choice_keys = dict(settings.choice_keys)
@@ -128,7 +134,7 @@ def run_trial(
         choice_key=response_key,
         choice_answer=answer,
         choice_strategy=strategy,
-        choice_rt=choice.get_state("rt", None),
+        choice_rt=choice.get_state("rt", None) if answer else None,
         choice_timed_out=answer is None,
     )
     if answer is None or strategy is None:
@@ -186,5 +192,6 @@ def run_trial(
         outcome_rating_rt=outcome_result["rating_rt"],
         outcome_rating_adjustments=outcome_result["rating_adjustment_count"],
         outcome_rating_timed_out=outcome_result["rating_timed_out"],
+        outcome_rating_step_limit=outcome_result["rating_step_limit"],
     )
     return data

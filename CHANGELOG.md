@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Unreleased — 2026-12-12
+
+- Preserved the configured seed through enrollment to match the browser assignment. Historical sessions may have used a different seed.
+- Added startup checks for the full human order and material coverage, row and summary provenance, and distinct skip, timeout and capture-limit fields.
+- Exercised both feedback valences in the four-item sampler and used its seeded RNG for rating targets. Kept the framework's scripted responder for confirmations and first-key choices. Added headless protocol tests.
+
 ## [0.1.0] - 2026-08-29
 
 ### Added

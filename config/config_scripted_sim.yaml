@@ -50,7 +50,7 @@ sim:
   seed: 115115
   participant_id: sim115
   session_id: sub-sim115_task-moral-strategy_scripted
-  log_path: outputs/sim/sub-sim115_task-moral-strategy_scripted_events.jsonl
+  log_path: outputs/sim/sub-sim115_task-moral-strategy_scripted_sim_events.jsonl
   policy: strict
   default_rt_s: 0.05
   clamp_rt: false

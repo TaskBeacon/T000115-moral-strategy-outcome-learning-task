@@ -9,7 +9,7 @@
 | URL / Repository | https://github.com/TaskBeacon/T000115-moral-strategy-outcome-learning-task |
 | Short Description | Outcome-contingent learning of moral rules versus cost-benefit reasoning |
 | Created By | TaskBeacon |
-| Date Updated | 2026-08-29 |
+| Date Updated | 2026-12-12 |
 | PsyFlow Version | 0.1.12 |
 | PsychoPy Version | 2025.2.4 |
 | Modality | Behavior |
@@ -52,6 +52,10 @@ No adaptive controller is used. Environment assignment occurs once per participa
 ### Other Logic
 
 The original Qualtrics mouse sliders are represented by an integer-preserving keyboard adjustment because the PsyFlow config stimulus registry has no standard slider primitive. Left/Right changes one point; PageDown/PageUp changes ten; Space confirms. The ranges and initial values match the source.
+
+Each adjustment is clipped to the scale limits. A confirmed rating has a response time in seconds summed over adjustments and confirmation. Missing ratings are null. Separate `*_rating_timed_out` and `*_rating_step_limit` flags identify elapsed time and exhaustion of the 205 key captures. A missing choice displays a notice and skips feedback. The assigned `reinforced_strategy` stays known, while `choice_strategy`, `outcome_stim_id`, valence, alignment and evaluation stay null. Both flags for the skipped evaluation are false.
+
+Use only `run_mode=human` and `synthetic_fixture=false` for participant analysis. Rows and summary JSON include these fields, `subject_id` and `schedule_seed`. The seed is fixed across subjects at 115115. The first eight bytes of SHA-256 over the UTF-8 string `seed:subject_id`, read as an unsigned big-endian integer modulo two, select CBR (0) or rule (1) success. Subject 115 receives rule success. Earlier builds could replace the seed during enrollment. Preserve the recorded environment for historical sessions.
 
 ## 3. Configuration Summary
 
@@ -106,7 +110,10 @@ python main.py human
 python main.py qa --config config/config_qa.yaml
 python main.py sim --config config/config_scripted_sim.yaml
 python main.py sim --config config/config_sampler_sim.yaml
+python -m pytest -q tests
 ```
+
+QA and scripted simulation run two items. The sampler runs four, crossing F and J with both action framings. Human mode rejects these short schedules. Tests exercise scoring and trial branching with simulated input and require no graphics window.
 
 ### Primary reference
 

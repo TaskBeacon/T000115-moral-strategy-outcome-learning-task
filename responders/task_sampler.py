@@ -53,8 +53,7 @@ class TaskSamplerResponder:
                 values = [30, 70]
             else:
                 values = [-60, 60]
-            draw = int(self._rng.integers(0, len(values))) if hasattr(self._rng, "integers") else 0
-            self._targets[cache_key] = values[draw]
+            self._targets[cache_key] = int(self._rng.choice(values))
         return self._targets[cache_key]
 
     def act(self, observation: Observation) -> Action:
@@ -64,11 +63,8 @@ class TaskSamplerResponder:
         factors = dict(observation.task_factors or {})
         stage = str(factors.get("stage", ""))
         if stage == "decision_choice":
-            try:
-                trial_number = int(observation.trial_id)
-            except (TypeError, ValueError):
-                trial_number = 1
-            key = "f" if trial_number % 2 else "j"
+            # Cross both actions with both framings in the four-item sampler.
+            key = "f" if int(factors["item_index"]) <= 2 else "j"
             return Action(key=key if key in valid else valid[0], rt_s=self.rt_s)
         if stage in {"moral_judgment", "outcome_evaluation"}:
             current = int(factors.get("current_value", 0))
